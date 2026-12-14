@@ -20,7 +20,7 @@ dev = ["mvp-shared[dev,test]; python_version >= '3.12'"]
 docs = ["fairdm-docs; python_version >= '3.12'"]
 
 [tool.uv.sources]
-mvp-shared = { git = "https://github.com/django-mvp/shared.git", tag = "v0.6.0" }
+mvp-shared = { git = "https://github.com/django-mvp/shared.git", tag = "v0.7.0" }
 fairdm-docs = { git = "https://github.com/FAIR-DM/fairdm-docs" }
 
 [build-system]
