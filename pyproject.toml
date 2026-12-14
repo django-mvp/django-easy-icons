@@ -111,7 +111,7 @@ description = "Easy, flexible icons for Django"
 license = "MIT"
 # Source of truth for the release flow: tag-release cuts v<version> when no
 # matching tag exists on a main push touching this file.
-version = "0.6.0"
+version = "0.7.0"
 readme = "README.md"
 authors = [{ name = "Sam", email = "samuel.scott.jennings@gmail.com" }]
 requires-python = '>=3.11,<4.0'
