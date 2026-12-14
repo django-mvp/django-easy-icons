@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Development uses mvp-shared 0.7.
 - The package is built with hatchling instead of poetry-core, and developed with uv instead of
   Poetry. The wheel contains the same files as before. The source distribution holds the package, the
   readme and the licence, plus the repository's `.gitignore`, which hatchling includes so that a
