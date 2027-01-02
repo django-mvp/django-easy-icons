@@ -1,7 +1,6 @@
-# Base ruff configuration shared by every repository that adopts this standard.
-#
-# Copy to the repo root as `ruff-base.toml`, then reference it from the
-# package's own pyproject.toml:
+# Base ruff configuration, written by the django-mvp/standards Copier template.
+# Update it with `copier update -a .copier-answers.standards.yml`, never by hand;
+# this repository's own rules go in pyproject.toml, which extends this file:
 #
 #   [tool.ruff]
 #   extend = "ruff-base.toml"
@@ -15,19 +14,13 @@
 # `ruff-base.toml` is not a discovered name, so pyproject stays authoritative
 # and pulls this file in explicitly.
 #
-# A copy is only worth having if something compares it. Each repo's copy is
-# checked against this file at the shared tag that repo pins, which catches the
-# four ways it goes wrong: missing, stale, under an old name, or present but
-# not extended from pyproject.
-#
 # `extend` only accepts a local filesystem path — Ruff has no mechanism for
 # extending a config file that lives in another repository — so this file is
-# copied in and re-copied whenever this file changes here, the same discipline
-# already used for templates/pre-commit-config.yaml. What changes is what a
+# copied in by the template and refreshed by `copier update`. What changes is what a
 # downstream pyproject.toml has to state itself: once extending, a package's
 # own [tool.ruff] holds only its remainder — extend-ignore for additional
 # ignored rules, extend-exclude for additional excluded paths,
-# [tool.ruff.lint.per-file-ignores] for test/example carve-outs, and any
+# [tool.ruff.lint.extend-per-file-ignores] for test/example carve-outs, and any
 # [tool.ruff.format] keys that differ from the ones set below — instead of
 # restating the whole shared rule set.
 #
@@ -93,7 +86,21 @@ ignore = [
     "A003",
     # Function too complex
     "C901",
+    # Constructor arguments are documented in the class docstring
+    "D107",
+    # Inner Meta classes
+    "D106",
 ]
+
+# Add a repo's own carve-outs under `extend-per-file-ignores`. A `per-file-ignores`
+# table in the extending config replaces this one instead of merging with it.
+[lint.per-file-ignores]
+"tests/**" = ["D"]
+"**/migrations/**" = ["D"]
+"**/conftest.py" = ["D"]
+
+[lint.pydocstyle]
+convention = "google"
 
 [format]
 docstring-code-format = true

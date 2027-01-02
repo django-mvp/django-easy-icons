@@ -1,30 +1,35 @@
-# Family Dependabot configuration — materialized into each repo at onboarding.
+# Dependabot configuration.
 #
-# The load-bearing choice is the grouping: one group per ecosystem matching "*",
-# so a cycle's updates arrive as a SINGLE pull request. That is what makes
-# auto-merge-dependabot.yml viable — one PR, one set of checks, merged when they
-# pass. Partial grouping (a "django*" group, a "dev tools" group, everything else
-# loose) opens a PR per package instead, and they accumulate faster than anyone
-# merges them. FAIR-DM/fairdm reached thirteen open before onboarding.
+# The load-bearing choice is the grouping: one group per ecosystem matching
+# "*", so a cycle's updates arrive as a SINGLE pull request. Groups apply to
+# version updates only, so each ecosystem has a second group for security
+# updates; without it every security fix opens its own pull request. That is what makes
+# auto-merge-dependabot.yml viable — one pull request, one set of checks,
+# merged when they pass. Partial grouping (a "django*" group, a "dev tools"
+# group, everything else loose) opens a pull request per package instead, and
+# they accumulate faster than anyone merges them.
 #
-# `reviewers:` is deliberately absent. GitHub removed that option on 2025-08-08
-# (announced 2025-04-29) because it overlapped with code owners; repos still
+# `reviewers:` is deliberately absent. GitHub removed that option on
+# 2025-08-08 because it overlapped with code owners, and repositories still
 # carrying it are being silently ignored. Use a CODEOWNERS file if review
 # assignment is wanted.
 #
-# Add a `docker` ecosystem only where a Dockerfile exists. Dependabot's docker
-# ecosystem scans Dockerfiles and does NOT read docker-compose.yml, so a docker
-# block in a compose-only repo never produces anything.
+# A docker ecosystem is added only when the repository has a Dockerfile:
+# Dependabot does not read docker-compose.yml.
 version: 2
 updates:
   # Python dependencies (uv.lock)
   - package-ecosystem: "uv"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
       day: "monday"
       time: "09:00"
     open-pull-requests-limit: 5
+    # Never rebase on its own. Each rebase is a full CI run, and every open
+    # update was rebased each time main moved. A branch is brought up to date
+    # only when it conflicts or its checks fail.
+    rebase-strategy: "disabled"
     labels:
       - "dependencies"
       - "python"
@@ -41,6 +46,10 @@ updates:
       python-dependencies:
         patterns:
           - "*"
+      python-dependencies-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
 
   # GitHub Actions
   - package-ecosystem: "github-actions"
@@ -50,6 +59,10 @@ updates:
       day: "monday"
       time: "09:00"
     open-pull-requests-limit: 3
+    # Never rebase on its own. Each rebase is a full CI run, and every open
+    # update was rebased each time main moved. A branch is brought up to date
+    # only when it conflicts or its checks fail.
+    rebase-strategy: "disabled"
     labels:
       - "dependencies"
       - "github-actions"
@@ -58,5 +71,9 @@ updates:
       include: "scope"
     groups:
       github-actions:
+        patterns:
+          - "*"
+      github-actions-security:
+        applies-to: security-updates
         patterns:
           - "*"

@@ -1,6 +1,6 @@
-# Pre-commit configuration, copied from django-mvp/shared
-# templates/pre-commit-config.yaml @ v0.6.0. Unlike the template, it also lints
-# tests/.
+# Pre-commit configuration, written by the django-mvp/standards Copier template.
+# Update it with `copier update -a .copier-answers.standards.yml`. Changes made
+# here are kept through an update unless the template changes the same lines.
 #
 # The Python tools (ruff, mypy, deptry) run as *local* hooks through `uv run`,
 # so their versions come from the mvp-shared[dev] bundle — one version source
