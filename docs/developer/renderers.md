@@ -344,6 +344,8 @@ All renderers support `default_attrs` in their configuration to set attributes t
 
 Template tag attributes completely override default attributes - they don't merge.
 
+With `ProviderRenderer`, a `class` in `default_attrs` is written as a second `class` attribute beside the one that carries the icon's classes, and browsers use only the first. Put shared classes in the icon's own mapping, or pass `class` on each icon.
+
 ## Summary
 
 Django Easy Icons provides three powerful renderer classes:
