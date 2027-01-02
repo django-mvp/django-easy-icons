@@ -28,6 +28,39 @@ An icon pack is a dictionary of icon names that lives in importable Python, so a
 
 Every name in the pack now renders with that renderer.
 
+## Start from a starter pack
+
+The package ships two packs that give about forty common actions and objects the same names in
+two icon fonts, so a project has icons to draw on the first day and changes only the ones it
+wants to:
+
+- `easy_icons.packs.BOOTSTRAP_ICONS`, for [Bootstrap Icons](https://icons.getbootstrap.com/) 1.11
+  or later
+- `easy_icons.packs.FONT_AWESOME`, for [Font Awesome](https://fontawesome.com/) 6 Free or later,
+  using only free solid icons
+
+```python
+EASY_ICONS = {
+    "default": {
+        "renderer": "easy_icons.renderers.ProviderRenderer",
+        "config": {"tag": "i"},
+        "packs": ["easy_icons.packs.BOOTSTRAP_ICONS"],
+    }
+}
+```
+
+Both packs hold the same names, so a project can move from one font to the other by changing the
+pack. Most entries have aliases: `add`, `create`, `new` and `plus` draw the same icon, as do
+`delete`, `remove` and `trash`. The names cover adding, editing, deleting, saving, cancelling and
+confirming; searching, filtering and sorting; viewing and hiding; downloading, uploading,
+exporting, importing, printing, sharing, copying and linking; refreshing, undoing and moving back
+and forward; the menu, more options and settings; home, a user and a team; signing in and out;
+email, notifications and the calendar; help, information and warnings; locking and unlocking;
+and favourites. `easy_icons/packs.py` lists every name.
+
+The packs only name classes. The project loads the icon font's stylesheet itself, as it would
+without them.
+
 ## Override or add to a pack
 
 Write the name under `icons` in the same renderer:
