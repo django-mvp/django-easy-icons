@@ -1,0 +1,10 @@
+# Written by Copier from django-mvp/standards. Do not edit by hand:
+# `copier update -a .copier-answers.standards.yml` reads it.
+_commit: v0.1.0
+_src_path: gh:django-mvp/standards
+docstring_checks: false
+has_dockerfile: false
+has_mcp_server: false
+lint_tests: true
+package_dir: easy_icons
+uses_mvp_shared: true
