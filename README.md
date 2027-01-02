@@ -14,6 +14,10 @@
 
 Easy, flexible icons for Django
 
+## Documentation
+
+The [documentation](https://github.com/django-mvp/django-easy-icons/blob/main/docs/index.md) has a guide for each feature and a reference for the settings, the template tag, the management command and the renderers.
+
 ## Overview
 
 Django Easy Icons provides a simple, consistent way to include icons in your Django templates. It supports multiple icon sources including SVG files, font icon libraries (like Font Awesome), and SVG sprite sheets.
